@@ -1,17 +1,10 @@
-# clinicq
+# ClinicQ
 
-Weekly appointment schedule for Harbour Family Clinic.
+Weekly appointment schedule for Harbour Family Clinic's front desk.
 
-## Getting Started
+- `lib/models/` – appointment model
+- `lib/services/schedule.dart` – builds a week of day-by-day schedules
+- `lib/screens/schedule_screen.dart` – the schedule screen
+- `assets/data/appointments.json` – demo bookings, 23 Nov – 19 Dec 2026
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Run with `flutter run`; test with `flutter test`.
