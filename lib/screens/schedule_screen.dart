@@ -18,7 +18,13 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
   late final Future<List<Appointment>> _appointments = rootBundle
       .loadString('assets/data/appointments.json')
       .then(parseAppointments);
-  late final DateTime _monday = mondayOf(widget.initialWeek);
+  late DateTime _monday = mondayOf(widget.initialWeek);
+
+  void _moveWeek(int weeks) {
+    setState(() {
+      _monday = DateTime(_monday.year, _monday.month, _monday.day + 7 * weeks);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,12 +32,24 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
       appBar: AppBar(title: const Text('Harbour Family Clinic')),
       body: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: Text(
-              weekRange(_monday),
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              IconButton(
+                icon: const Icon(Icons.chevron_left),
+                tooltip: 'Previous week',
+                onPressed: () => _moveWeek(-1),
+              ),
+              Text(
+                weekRange(_monday),
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              IconButton(
+                icon: const Icon(Icons.chevron_right),
+                tooltip: 'Next week',
+                onPressed: () => _moveWeek(1),
+              ),
+            ],
           ),
           Expanded(
             child: FutureBuilder<List<Appointment>>(
