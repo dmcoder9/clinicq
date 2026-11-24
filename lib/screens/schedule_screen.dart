@@ -96,7 +96,7 @@ class _DaySection extends StatelessWidget {
             ListTile(
               leading: Text(clock(a.clinicTime)),
               title: Text(a.patient),
-              subtitle: Text(a.doctor),
+              subtitle: Text('${a.doctor} · ${a.reason}'),
               trailing: Text('${a.minutes} min'),
             ),
       ],
