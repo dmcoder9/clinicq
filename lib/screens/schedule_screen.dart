@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../models/appointment.dart';
+import '../models/clinic_hours.dart';
 import '../services/schedule.dart';
 import '../utils/format.dart';
 
@@ -79,6 +80,7 @@ class _DaySection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final count = day.appointments.length;
+    final hours = clinicHours[day.day.weekday];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -88,6 +90,7 @@ class _DaySection extends StatelessWidget {
             dayTitle(day.day),
             style: const TextStyle(fontWeight: FontWeight.bold),
           ),
+          subtitle: hours == null ? null : Text('Open ${hoursLabel(hours)}'),
         ),
         if (count == 0)
           const ListTile(title: Text('No appointments'))
