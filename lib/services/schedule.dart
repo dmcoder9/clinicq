@@ -1,4 +1,5 @@
 import '../models/appointment.dart';
+import '../models/clinic_hours.dart';
 
 class DaySchedule {
   const DaySchedule(this.day, this.appointments);
@@ -15,7 +16,7 @@ DateTime mondayOf(DateTime d) =>
 /// day's appointments in time order (clinic time).
 List<DaySchedule> weekSchedule(List<Appointment> all, DateTime anyDay) {
   final monday = mondayOf(anyDay);
-  final byDay = _groupByDay(all);
+  final byDay = _groupByDay(all.where(_withinOpeningHours));
   final days = <DaySchedule>[];
   for (var i = 0; i < 7; i++) {
     final day = DateTime(monday.year, monday.month, monday.day + i);
@@ -39,3 +40,12 @@ Map<String, List<Appointment>> _groupByDay(Iterable<Appointment> all) {
 }
 
 String _key(DateTime d) => '${d.year}-${d.month}-${d.day}';
+
+/// Hides bookings made outside opening hours, such as the booking
+/// portal's test bookings.
+bool _withinOpeningHours(Appointment a) {
+  final hours = clinicHours[a.start.weekday];
+  return hours != null &&
+      a.start.hour >= hours.open &&
+      a.start.hour < hours.close;
+}
