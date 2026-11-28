@@ -91,6 +91,7 @@ class _DaySection extends StatelessWidget {
             style: const TextStyle(fontWeight: FontWeight.bold),
           ),
           subtitle: hours == null ? null : Text('Open ${hoursLabel(hours)}'),
+          trailing: Text(count == 1 ? '1 appointment' : '$count appointments'),
         ),
         if (count == 0)
           const ListTile(title: Text('No appointments'))
