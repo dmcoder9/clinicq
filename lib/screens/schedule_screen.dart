@@ -5,6 +5,7 @@ import '../models/appointment.dart';
 import '../models/clinic_hours.dart';
 import '../services/schedule.dart';
 import '../utils/format.dart';
+import 'reschedule_sheet.dart';
 
 class ScheduleScreen extends StatefulWidget {
   const ScheduleScreen({super.key, required this.initialWeek});
@@ -102,6 +103,7 @@ class _DaySection extends StatelessWidget {
               title: Text(a.patient),
               subtitle: Text('${a.doctor} · ${a.reason}'),
               trailing: Text('${a.minutes} min'),
+              onLongPress: () => showRescheduleSheet(context, a),
             ),
       ],
     );
