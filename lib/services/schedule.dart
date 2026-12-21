@@ -20,7 +20,7 @@ List<DaySchedule> weekSchedule(List<Appointment> all, DateTime anyDay) {
   final days = <DaySchedule>[];
   for (var i = 0; i < 7; i++) {
     final day = DateTime(monday.year, monday.month, monday.day + i);
-    if (day.weekday > DateTime.friday) continue; // clinic is closed at weekends
+    if (!isOpenOn(day.weekday)) continue;
     days.add(DaySchedule(day, byDay[_key(day)] ?? const []));
   }
   return days;
@@ -44,8 +44,8 @@ String _key(DateTime d) => '${d.year}-${d.month}-${d.day}';
 /// Hides bookings made outside opening hours, such as the booking
 /// portal's test bookings.
 bool _withinOpeningHours(Appointment a) {
-  final hours = clinicHours[a.start.weekday];
+  final hours = clinicHours[a.clinicTime.weekday];
   return hours != null &&
-      a.start.hour >= hours.open &&
-      a.start.hour < hours.close;
+      a.clinicTime.hour >= hours.open &&
+      a.clinicTime.hour < hours.close;
 }
